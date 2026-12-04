@@ -5,6 +5,36 @@
 	"version": "0.2.0",
 	"configurations": [
 		{
+			"name": "AoC 2026 py: current day (test)",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}/adventofcode2026",
+			"program": "solve.py",
+			"args": ["${fileDirnameBasename}", "--test"],
+			"console": "integratedTerminal",
+			"justMyCode": true
+		},
+		{
+			"name": "AoC 2026 py: current day (real)",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}/adventofcode2026",
+			"program": "solve.py",
+			"args": ["${fileDirnameBasename}"],
+			"console": "integratedTerminal",
+			"justMyCode": true
+		},
+		{
+			"name": "AoC 2026 py: pick day",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}/adventofcode2026",
+			"program": "solve.py",
+			"args": ["${input:aocDay}", "${input:aocMode}"],
+			"console": "integratedTerminal",
+			"justMyCode": true
+		},
+		{
 			"name": "Launch aoc 2025 dart",
 			"type": "dart",
 			"request": "launch",
@@ -30,6 +60,21 @@
 			"cwd": "${workspaceFolder}/adventofcode2023",
 			"stopAtEntry": false,
 			"console": "internalConsole"
+		}
+	],
+	"inputs": [
+		{
+			"id": "aocDay",
+			"type": "promptString",
+			"description": "Day number",
+			"default": "1"
+		},
+		{
+			"id": "aocMode",
+			"type": "pickString",
+			"description": "Input",
+			"options": ["--all", "--test", "--test 2", "--test 3", "--real"],
+			"default": "--all"
 		}
 	]
 }

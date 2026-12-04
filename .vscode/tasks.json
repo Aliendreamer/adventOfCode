@@ -10,6 +10,43 @@
 				"${workspaceFolder}/adventofcode2023"
 			],
 			"problemMatcher": "$msCompile"
+		},
+		{
+			"label": "AoC 2026: run current day (test)",
+			"type": "shell",
+			"command": "python3 solve.py ${fileDirnameBasename} --test",
+			"options": { "cwd": "${workspaceFolder}/adventofcode2026" },
+			"group": { "kind": "test", "isDefault": true },
+			"problemMatcher": []
+		},
+		{
+			"label": "AoC 2026: run current day (real)",
+			"type": "shell",
+			"command": "python3 solve.py ${fileDirnameBasename}",
+			"options": { "cwd": "${workspaceFolder}/adventofcode2026" },
+			"group": { "kind": "build", "isDefault": true },
+			"problemMatcher": []
+		},
+		{
+			"label": "AoC 2026: run current day (all tests + real)",
+			"type": "shell",
+			"command": "python3 solve.py ${fileDirnameBasename} --all",
+			"options": { "cwd": "${workspaceFolder}/adventofcode2026" },
+			"problemMatcher": []
+		},
+		{
+			"label": "AoC 2026: new day",
+			"type": "shell",
+			"command": "python3 new_day.py ${input:aocNewDay}",
+			"options": { "cwd": "${workspaceFolder}/adventofcode2026" },
+			"problemMatcher": []
+		}
+	],
+	"inputs": [
+		{
+			"id": "aocNewDay",
+			"type": "promptString",
+			"description": "Day number to scaffold"
 		}
 	]
 }

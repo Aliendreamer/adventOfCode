@@ -39,3 +39,5 @@ opcoConfigs
 graph.svg
 webpack_cache
 out
+__pycache__/
+*.pyc
