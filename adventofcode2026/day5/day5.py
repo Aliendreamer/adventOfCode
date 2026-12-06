@@ -39,6 +39,9 @@ def press(v: int, b: Button) -> int:
             return int(oct(v)[2:])
         case ("bksp",):
             return v // 10
+        case _:
+            # never happens with parse_button, but tells the type checker every path returns
+            raise ValueError(f"unknown button: {b}")
 
 
 def reachable(buttons: list[Button], presses: int | None = 3, limit: int | None = None) -> set[int]:
