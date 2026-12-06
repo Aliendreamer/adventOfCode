@@ -82,23 +82,26 @@ def part2(graph: Graph) -> str:
     anchors = TEST_ANCHORS if test else ANCHORS
     target = 7 if test else 2026
 
-    # our unfolded grid may be rotated/flipped compared to the real one, so find the
-    # map  real = q1 + M * (grid - p1)  with M a 2x2 matrix, using lights 1, 2 and 3
+    # our unfolded grid faces a random way (rotated/mirrored) compared to the real one.
+    # light 1 tells us WHERE the grid is, lights 2 and 3 tell us WHICH WAY it faces.
+    # e.g. example: real x = 11 - (col change), real y = 20 - (row change), from light 1
     p1, p2, p3 = (pos[i] for i in (1, 2, 3))
     q1, q2, q3 = (anchors[i] for i in (1, 2, 3))
-    # moves from light 1 to lights 2 and 3, in our grid (d) and in the real world (e)
+    # moves from light 1 to lights 2 and 3: in our grid (d, row/col) and real (e, x/y)
     d2 = (p2[0] - p1[0], p2[1] - p1[1])
     d3 = (p3[0] - p1[0], p3[1] - p1[1])
     e2 = (q2[0] - q1[0], q2[1] - q1[1])
     e3 = (q3[0] - q1[0], q3[1] - q1[1])
-    # M * d2 = e2 and M * d3 = e3 -> solve for the 4 numbers of M (Cramer's rule)
+    # find how a row/col move turns into an x/y move (m, a 2x2 table of -1/0/+1 here):
+    # m * d2 = e2 and m * d3 = e3, solved with Cramer's rule
     det = d2[0] * d3[1] - d2[1] * d3[0]
     m = [
         [(e2[k] * d3[1] - e3[k] * d2[1]) / det, (e3[k] * d2[0] - e2[k] * d3[0]) / det]
         for k in (0, 1)
     ]
 
-    # now place the target light the same way
+    # same rule works for every light; we only need the target:
+    # take its move from light 1, turn it into x/y, add to light 1's real position
     p = pos[target]
     d = (p[0] - p1[0], p[1] - p1[1])
     x = q1[0] + m[0][0] * d[0] + m[0][1] * d[1]
