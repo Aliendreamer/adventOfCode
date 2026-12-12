@@ -1,6 +1,6 @@
 from collections import deque
 
-from helpers import in_bounds, read_grid
+from helpers import Pos, in_bounds, read_grid
 
 MOVES = {"U": (-1, 0), "D": (1, 0), "L": (0, -1), "R": (0, 1)}
 OPPOSITE = {"U": "D", "D": "U", "L": "R", "R": "L"}
@@ -18,13 +18,13 @@ def deduce(grid: list[str], one_loop: bool = False) -> dict[tuple[int, int, str]
     side[(row, col, dir)] = True (joined) / False (not joined); missing = unknown."""
     rows, cols = len(grid), len(grid[0])
     side: dict[tuple[int, int, str], bool] = {}
-    queue = deque()
+    queue: deque[Pos] = deque()
     cells = rows * cols - sum(row.count("#") for row in grid)
     # part 2: joined sides form chains; for each chain end we keep its other end and length
-    end: dict[tuple[int, int], tuple[int, int]] = {}
-    size: dict[tuple[int, int], int] = {}
+    end: dict[Pos, Pos] = {}
+    size: dict[Pos, int] = {}
 
-    def link(a, b):
+    def link(a: Pos, b: Pos) -> None:
         # joining a-b glues two chains into one; the new ends are the far ends of both
         ea, eb = end.get(a, a), end.get(b, b)
         if ea == b:  # the loop just closed (only allowed once every cell is in it)
@@ -34,10 +34,10 @@ def deduce(grid: list[str], one_loop: bool = False) -> dict[tuple[int, int, str]
         queue.append(ea)
         queue.append(eb)
 
-    def is_trace(r, c):
+    def is_trace(r: int, c: int) -> bool:
         return in_bounds(r, c, rows, cols) and grid[r][c] != "#"
 
-    def decide(r, c, d, joined):
+    def decide(r: int, c: int, d: str, joined: bool) -> None:
         # a side is shared, so deciding it decides the neighbour's side too;
         # both cells go back in the queue to be looked at again
         if (r, c, d) in side:
